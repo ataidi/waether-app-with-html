@@ -1,0 +1,182 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>World Weather App</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    
+
+<link rel="stylesheet" href="index.css">
+
+
+
+    
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="search">
+
+        <input type="text"
+               placeholder="Entrer une ville..."
+               spellcheck="false">
+
+        <button>🔍</button>
+
+    </div>
+
+    <div class="weather">
+
+        <img src="https://openweathermap.org/img/wn/10d@2x.png"
+             class="weather-icon">
+
+        <h1 class="temp">22°C</h1>
+
+        <h2 class="city">Paris</h2>
+
+        <div class="details">
+
+            <div class="col">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/4148/4148460.png">
+
+                <div>
+                    <p class="humidity">50%</p>
+                    <p>Humidity</p>
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/172/172922.png">
+
+                <div>
+                    <p class="wind">15 km/h</p>
+                    <p>Wind Speed</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const apiKey =
+"14ba8557179ce2dd50c84fcb7e7ac3e5";
+
+const searchBox =
+document.querySelector(".search input");
+
+const searchBtn =
+document.querySelector(".search button");
+
+const weather =
+document.querySelector(".weather");
+
+async function checkWeather(city){
+
+    try{
+
+        const apiUrl =
+        `https://api.openweathermap.org/data/2.5/weather?units=metric&q=${city}&appid=${apiKey}`;
+
+        const response =
+        await fetch(apiUrl);
+
+        if(response.status == 404){
+
+            alert("Ville introuvable !");
+            return;
+
+        }
+
+        const data =
+        await response.json();
+
+        document.querySelector(".city").innerHTML =
+        data.name + ", " + data.sys.country;
+
+        document.querySelector(".temp").innerHTML =
+        Math.round(data.main.temp) + "°C";
+
+        document.querySelector(".humidity").innerHTML =
+        data.main.humidity + "%";
+
+        document.querySelector(".wind").innerHTML =
+        data.wind.speed + " km/h";
+
+        const weatherIcon =
+        document.querySelector(".weather-icon");
+
+        const iconCode =
+        data.weather[0].icon;
+
+        weatherIcon.src =
+        `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+
+        weather.style.display = "block";
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Erreur météo");
+
+    }
+
+}
+
+searchBtn.addEventListener("click", () => {
+
+    const city =
+    searchBox.value.trim();
+
+    if(city !== ""){
+
+        checkWeather(city);
+
+    }
+
+});
+
+searchBox.addEventListener("keydown", (event) => {
+
+    if(event.key === "Enter"){
+
+        const city =
+        searchBox.value.trim();
+
+        if(city !== ""){
+
+            checkWeather(city);
+
+        }
+
+    }
+
+});
+
+checkWeather("Paris");
+
+</script>
+
+</body>
+</html>
+```
